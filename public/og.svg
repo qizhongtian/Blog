@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="bgGlow" cx="80%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#0e3042"/>
+      <stop offset="52%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#05060a"/>
+    </radialGradient>
+    <radialGradient id="sphere" cx="34%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#1a4360"/>
+      <stop offset="55%" stop-color="#091725"/>
+      <stop offset="100%" stop-color="#04070d"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="52%" stop-color="#46e6ff" stop-opacity="0"/>
+      <stop offset="80%" stop-color="#46e6ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#46e6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="leftGlow" cx="0%" cy="90%" r="70%">
+      <stop offset="0%" stop-color="#c9ff3f" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#c9ff3f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#9fdcff" fill-opacity="0.5"/>
+    </pattern>
+    <clipPath id="globeClip">
+      <circle cx="900" cy="315" r="150"/>
+    </clipPath>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="#05060a"/>
+  <rect width="1200" height="630" fill="url(#bgGlow)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#leftGlow)"/>
+
+  <!-- orbit system -->
+  <circle cx="900" cy="315" r="285" fill="url(#halo)"/>
+  <circle cx="900" cy="315" r="224" fill="none" stroke="#c9ff3f" stroke-opacity="0.3" stroke-width="1.2" stroke-dasharray="5 11"/>
+  <circle cx="900" cy="315" r="190" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+  <ellipse cx="900" cy="315" rx="262" ry="92" fill="none" stroke="#46e6ff" stroke-opacity="0.5" stroke-width="1.6" transform="rotate(-24 900 315)"/>
+  <ellipse cx="900" cy="315" rx="238" ry="64" fill="none" stroke="#c9ff3f" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="2 8" transform="rotate(38 900 315)"/>
+  <circle cx="1120" cy="195" r="7" fill="#c9ff3f" filter="url(#glow)"/>
+  <circle cx="702" cy="420" r="5" fill="#46e6ff" filter="url(#glow)"/>
+  <circle cx="1030" cy="474" r="4.5" fill="#ff3d9a" filter="url(#glow)"/>
+
+  <!-- globe -->
+  <circle cx="900" cy="315" r="150" fill="url(#sphere)" stroke="#46e6ff" stroke-opacity="0.8" stroke-width="2"/>
+  <g clip-path="url(#globeClip)">
+    <rect x="750" y="165" width="300" height="300" fill="url(#dots)" opacity="0.55"/>
+    <ellipse cx="900" cy="315" rx="150" ry="48" fill="none" stroke="#46e6ff" stroke-opacity="0.34" stroke-width="1.2"/>
+    <ellipse cx="900" cy="315" rx="150" ry="100" fill="none" stroke="#46e6ff" stroke-opacity="0.28" stroke-width="1.2"/>
+    <ellipse cx="900" cy="315" rx="54" ry="150" fill="none" stroke="#46e6ff" stroke-opacity="0.3" stroke-width="1.2"/>
+    <ellipse cx="900" cy="315" rx="104" ry="150" fill="none" stroke="#46e6ff" stroke-opacity="0.26" stroke-width="1.2"/>
+    <line x1="900" y1="165" x2="900" y2="465" stroke="#46e6ff" stroke-opacity="0.3" stroke-width="1.2"/>
+    <line x1="750" y1="315" x2="1050" y2="315" stroke="#c9ff3f" stroke-opacity="0.45" stroke-width="1.4"/>
+    <path d="M800 268 Q870 168 986 236" fill="none" stroke="#c9ff3f" stroke-opacity="0.95" stroke-width="2.6" filter="url(#glow)"/>
+    <path d="M822 372 Q920 440 1010 322" fill="none" stroke="#46e6ff" stroke-opacity="0.9" stroke-width="2.2" filter="url(#glow)"/>
+    <circle cx="800" cy="268" r="5" fill="#c9ff3f"/>
+    <circle cx="986" cy="236" r="5" fill="#c9ff3f"/>
+    <circle cx="1010" cy="322" r="4.5" fill="#46e6ff"/>
+  </g>
+  <circle cx="900" cy="315" r="157" fill="none" stroke="#46e6ff" stroke-opacity="0.25" stroke-width="10"/>
+
+  <!-- HUD labels -->
+  <text x="712" y="128" font-family="Consolas, monospace" font-size="12" letter-spacing="2.5" fill="#8b93a6">OBJ // EARTH-01</text>
+  <circle cx="704" cy="124" r="3" fill="#c9ff3f"/>
+  <text x="1040" y="128" font-family="Consolas, monospace" font-size="12" letter-spacing="2.5" fill="#8b93a6">THREE.JS r187</text>
+  <text x="712" y="540" font-family="Consolas, monospace" font-size="12" letter-spacing="2.5" fill="#8b93a6">2,600 NODES / 09 ARCS / 03 SATS</text>
+
+  <!-- brand -->
+  <text x="72" y="90" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="30" fill="#eef2ea">QZT<tspan fill="#c9ff3f">://</tspan></text>
+  <rect x="166" y="68" width="11" height="24" fill="#c9ff3f"/>
+  <text x="198" y="86" font-family="Consolas, monospace" font-size="13" letter-spacing="3" fill="#8b93a6">SIGNAL_LOG / 2026</text>
+
+  <text x="72" y="164" font-family="Consolas, monospace" font-size="15" letter-spacing="4" fill="#c9ff3f">QIZHONGTIAN // FRONTEND ENGINEER</text>
+
+  <text x="66" y="272" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="98" letter-spacing="-5" fill="#eef2ea">CODE</text>
+  <text x="66" y="366" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="98" letter-spacing="-5" fill="none" stroke="#eef2ea" stroke-opacity="0.7" stroke-width="1.6">BEYOND</text>
+  <text x="66" y="460" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="98" letter-spacing="-5" fill="#c9ff3f">THE MAP<tspan fill="#ff3d9a">.</tspan></text>
+
+  <text x="72" y="522" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="20" fill="#a9b2c4">用 Vue、React 与 WebGL，把地理、模型和想象渲染进浏览器。</text>
+
+  <line x1="72" y1="558" x2="640" y2="558" stroke="#ffffff" stroke-opacity="0.14"/>
+  <text x="72" y="590" font-family="Consolas, monospace" font-size="13" letter-spacing="2.6" fill="#8b93a6">VUE 3 / REACT 19 / CESIUM.JS / OPENLAYERS / THREE.JS</text>
+
+  <!-- corner brackets -->
+  <path d="M28 60V28H60" fill="none" stroke="#c9ff3f" stroke-width="2"/>
+  <path d="M1172 28H1140V60" fill="none" stroke="#c9ff3f" stroke-width="2"/>
+  <path d="M28 570V602H60" fill="none" stroke="#c9ff3f" stroke-width="2"/>
+  <path d="M1172 602H1140V570" fill="none" stroke="#c9ff3f" stroke-width="2"/>
+</svg>
